@@ -1,0 +1,2 @@
+# Sayfa dosyalarına doğrudan HTTP erişimini engelle (yalnızca index.php üzerinden yüklenir)
+Require all denied

@@ -1,0 +1,30 @@
+# TimeToLearn — proje kökü front controller
+DirectoryIndex index.php
+
+# Hassas dosyalar — doğrudan erişimi engelle
+<FilesMatch "(?i)^(\.env|\.env\..*|\.gitignore|\.gitattributes|composer\.(json|lock)|PANEL-LINKS\.md|README\.md|AGENTS\.md|CLAUDE\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # .git ve vendor
+    RewriteRule (^|/)\.git(/|$) - [F,L]
+    RewriteRule (^|/)vendor(/|$) - [F,L]
+
+    # Hassas dizinlere doğrudan erişimi engelle
+    RewriteRule ^(config|includes|pages|panels|templates|storage|database|scripts)(/|$) - [F,L]
+
+    # Gerçek dosya veya klasör varsa doğrudan sun (public/assets, public/api vb.)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tüm uygulama isteklerini kök index.php'ye yönlendir
+    RewriteRule ^ index.php [L]
+</IfModule>

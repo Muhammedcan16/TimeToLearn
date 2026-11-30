@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Gerçek dosya veya klasör varsa doğrudan sun
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tüm istekleri index.php'ye yönlendir
+    RewriteRule ^ index.php [L]
+</IfModule>

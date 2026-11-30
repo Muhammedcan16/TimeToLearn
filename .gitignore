@@ -1,0 +1,55 @@
+# Ortam
+.env
+
+# Sistem
+.DS_Store
+Thumbs.db
+
+# Loglar ve geçici dosyalar
+/storage/logs/
+/storage/cache/
+/storage/uploads/
+/storage/rate-limit/
+/storage/certificates/*.html
+/storage/certificates/*.pdf
+/storage/mpdf/
+*.log
+
+# Yüklenen görseller (klasörleri koru)
+/public/assets/images/courses/*
+!/public/assets/images/courses/.gitkeep
+/public/assets/images/instructors/*
+!/public/assets/images/instructors/.gitkeep
+/public/assets/images/partners/*
+!/public/assets/images/partners/.gitkeep
+/public/assets/images/categories/*
+!/public/assets/images/categories/.gitkeep
+/public/assets/images/signatures/*
+!/public/assets/images/signatures/.gitkeep
+/public/assets/images/livestreams/*
+!/public/assets/images/livestreams/.gitkeep
+# Marka logoları: kaynak dosyalar repoda tutulabilir; büyük export’lar ignore
+/public/assets/images/brand/**/*.psd
+/public/assets/images/brand/**/*.ai
+/public/assets/images/brand/**/*.fig
+/public/assets/images/brand/**/*.sketch
+/public/assets/images/brand/**/*.zip
+
+# Sohbet ekleri
+/storage/chat/internal/*
+!/storage/chat/internal/.gitkeep
+/storage/chat/guest/*
+!/storage/chat/guest/.gitkeep
+/storage/appointments/*
+!/storage/appointments/.gitkeep
+/storage/users/*
+!/storage/users/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Composer (ileride kullanılacaksa)
+/vendor/
